@@ -1,0 +1,81 @@
+:root {
+  --ink: #1c2a48;
+  --muted: #5d6b85;
+  --paper: #eef1f6;
+  --panel: #ffffff;
+  --line: #d9dee7;
+  --teal: #2a8c82;
+  --rec: #d6362f;      /* used only for the record button */
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Schibsted Grotesk", system-ui, sans-serif; line-height: 1.5;
+}
+h1, h2, h3, h4 { margin: 0 0 .5rem; }
+h2 { font-size: 1.35rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.error { color: #b3261e; margin: .5rem 0; }
+
+.shell { max-width: 960px; margin: 0 auto; padding: 0 1rem 3rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; flex-wrap: wrap; gap: .5rem; }
+.brand { font-family: "Newsreader", serif; font-size: 1.4rem; }
+.tab, .link {
+  background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .4rem .7rem; border-radius: 6px;
+}
+.tab.on { color: var(--ink); font-weight: 700; background: #dfe5ef; }
+.link { color: var(--teal); padding: .2rem 0; text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.primary {
+  background: var(--ink); color: #fff; border: 0; padding: .7rem 1.2rem; border-radius: 6px;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.primary:disabled { opacity: .5; cursor: not-allowed; }
+
+.panel, .empty { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; margin-top: 1rem; }
+.panel.setup { max-width: 480px; }
+label { display: block; margin: .8rem 0; font-weight: 500; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: .3rem; padding: .6rem; border: 1px solid var(--line);
+  border-radius: 6px; font: inherit; background: #fff; color: var(--ink);
+}
+
+.login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.login-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 2rem; width: 100%; max-width: 380px; }
+.login-card h1 { font-family: "Newsreader", serif; font-size: 1.8rem; }
+
+.summary { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; padding: 1rem 0; }
+.summary div { display: flex; flex-direction: column; }
+.big { font-family: "Newsreader", serif; font-size: 2.2rem; line-height: 1; }
+.summary .primary { margin-left: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .6rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+.room { max-width: 720px; margin: 1.5rem auto; }
+.question { font-family: "Newsreader", serif; font-size: 2rem; font-weight: 600; line-height: 1.25; margin: .5rem 0; }
+.mic-area { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 1rem; }
+.mic {
+  width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--ink); color: #fff;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.mic.live { background: var(--rec); animation: pulse 1.4s ease-out infinite; }
+.mic:disabled { opacity: .4; cursor: not-allowed; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(214, 54, 47, .5); }
+  100% { box-shadow: 0 0 0 22px rgba(214, 54, 47, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .mic.live { animation: none; } }
+.timer { font-variant-numeric: tabular-nums; font-size: 1.3rem; }
+.row { display: flex; align-items: center; gap: 1rem; }
+
+.scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .8rem; align-items: end; margin: .8rem 0; }
+.score .bar { height: 8px; background: #e3e8f0; border-radius: 4px; overflow: hidden; margin-bottom: .25rem; }
+.score .bar i { display: block; height: 100%; background: var(--teal); }
+.big-score { font-family: "Newsreader", serif; font-size: 3rem; margin: .2rem 0; }
+.big-score small { font-size: 1rem; color: var(--muted); }
+.answer { border-top: 1px solid var(--line); padding: 1rem 0; }
+.said { font-style: italic; color: var(--muted); }
+.model { background: #f2f6f5; border-left: 3px solid var(--teal); padding: .6rem .8rem; border-radius: 0 6px 6px 0; }
