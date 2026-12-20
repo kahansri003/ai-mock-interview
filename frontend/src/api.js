@@ -1,4 +1,9 @@
-const BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const configuredBase = import.meta.env.VITE_API_URL;
+const BASE =
+  configuredBase ||
+  (["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://localhost:8000"
+    : "");
 
 export function getToken() {
   return localStorage.getItem("token");

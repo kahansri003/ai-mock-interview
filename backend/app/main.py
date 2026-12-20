@@ -1,7 +1,10 @@
 import random
+import os
 from datetime import datetime
+from pathlib import Path
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -16,9 +19,19 @@ Base.metadata.create_all(bind=engine)
 seed()
 
 app = FastAPI(title="AI Mock Interview API")
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+allowed_origins.extend(
+    origin.strip()
+    for origin in os.getenv("FRONTEND_URL", "").split(",")
+    if origin.strip()
+)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=list(dict.fromkeys(allowed_origins)),
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -144,3 +157,12 @@ def stats(db: Session = Depends(get_db), user: User = Depends(current_user)):
     total_answers = sum(p["answered"] for p in points)
     best = max((p["overall"] for p in points), default=0)
     return {"points": points, "sessions": len(points), "answers": total_answers, "best": best}
+
+
+frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if frontend_dist.is_dir():
+    app.mount("/", StaticFiles(directory=str(frontend_dist), html=True), name="frontend")
+else:
+    @app.get("/")
+    def health():
+        return {"status": "AI Mock Interview API is running"}
